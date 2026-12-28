@@ -78,6 +78,7 @@ function calc(y,m,d){
 }
 
 const $=s=>document.querySelector(s);
+if(/^#k[01]$/.test(location.hash))document.querySelector('input[name=kind][value="'+location.hash[2]+'"]').checked=true;
 const fill=(id,a,b,u)=>{for(let v=a;a<=b?v<=b:v>=b;a<=b?v++:v--)$(id).add(new Option(v+u,v))};
 fill('#y',new Date().getFullYear(),1868,'年');fill('#m',1,12,'月');fill('#d',1,31,'日');
 // シート連携の受け口(Apps Script のウェブアプリURL)。空のあいだは連携しない。
