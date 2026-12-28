@@ -28,9 +28,9 @@ button{background:var(--grad);border:0;padding:12px;letter-spacing:.12em;cursor:
 <label>名前<input id="name" autocomplete="off"></label>
 <fieldset><legend>生年月日</legend><div class="dob"><select id="y" aria-label="年"><option value="">年</option></select><select id="m" aria-label="月"><option value="">月</option></select><select id="d" aria-label="日"><option value="">日</option></select></div></fieldset>
 <label>分類<select id="cat"><option value="">選択してください</option><option>AKB 48</option><option>その他</option><option>アーティスト</option><option>スポーツ選手</option><option>タレント</option><option>作家</option><option>俳優</option><option>哲学者</option><option>学問</option><option>実業家</option><option>政治家</option><option>起業家</option></select></label>
+<div id="sync" hidden><label>合言葉（必須）<input type="password" id="key" autocomplete="off"></label><p class="note">この端末で一度入力すると、次からは入力済みになります。</p></div>
 <button type="submit">カードを作成</button>
 <p id="msg" role="alert"></p>
-<details id="sync" hidden><summary>シート連携の設定</summary><label style="margin-top:10px">合言葉<input type="password" id="key" autocomplete="off"></label><p class="note">この端末に一度入れると、追加のたびにスプレッドシートにも書き込みます。</p></details>
 <p class="note" id="where">追加したカードは、この端末のこのブラウザに保存されます。</p>
 </form>
 <a id="go0" href="app.html" hidden></a><a id="go1" href="ippan.html" hidden></a></main>
@@ -83,9 +83,10 @@ fill('#y',new Date().getFullYear(),1868,'年');fill('#m',1,12,'月');fill('#d',1
 // シート連携の受け口(Apps Script のウェブアプリURL)。空のあいだは連携しない。
 const SHEET_URL='https://script.google.com/macros/s/AKfycbz0XYWjxem3yZOfOOkNhw2LVr8vgustA1pIRpyPMW3OdYd1gtQYh-hGhPcezzyjktB4/exec';
 const load=k=>{try{return localStorage.getItem(k)||''}catch(x){return ''}};
-if(SHEET_URL){$('#sync').hidden=false;$('#key').value=load('jiyucho_sheet_key');$('#sync').open=!$('#key').value;
- $('#key').addEventListener('change',()=>{try{localStorage.setItem('jiyucho_sheet_key',$('#key').value.trim())}catch(x){}});
- $('#where').textContent='追加したカードはこの端末に保存し、合言葉があればシートにも書き込みます。'}
+const saveKey=()=>{try{localStorage.setItem('jiyucho_sheet_key',$('#key').value.trim())}catch(x){}};
+if(SHEET_URL){$('#sync').hidden=false;$('#key').value=load('jiyucho_sheet_key');
+ $('#key').addEventListener('change',saveKey);
+ $('#where').textContent='追加したカードは、この端末に保存し、シートにも書き込みます。'}
 $('#f').addEventListener('submit',async e=>{e.preventDefault();
  const say=t=>$('#msg').textContent=t,kind=document.querySelector('input[name=kind]:checked'),name=$('#name').value.trim();
  const y=+$('#y').value,mo=+$('#m').value,d=+$('#d').value;
@@ -97,6 +98,7 @@ $('#f').addEventListener('submit',async e=>{e.preventDefault();
  const c=calc(y,mo,d);if(!c)return say('自動計算できるのは1868〜2035年生まれです。');
  const key=kind.value==='1'?'jiyucho_ippan_add':'jiyucho_add';
  let list=[];try{list=JSON.parse(localStorage.getItem(key))||[]}catch(x){}
+ if(SHEET_URL){if(!$('#key').value.trim()){$('#key').focus();return say('合言葉を入力してください。')}saveKey()}
  const old=list.findIndex(r=>r.name===name),send=SHEET_URL&&$('#key').value.trim();
  // 前回シートに送れなかった人は、もう一度作成すれば送り直せる
  if(old>=0&&(!send||list[old].synced))return say('同じ名前がすでに追加されています。');
