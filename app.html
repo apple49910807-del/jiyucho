@@ -56,8 +56,8 @@ dl{display:grid;grid-template-columns:120px 1fr;margin:14px 0}dt,dd{border-botto
 #simple{max-width:560px;margin:0 auto}#simple table{width:100%;table-layout:fixed;margin-bottom:70px}
 #simple th{position:sticky;top:0;border-bottom:1px solid var(--ink);font-size:12px}
 #simple td,#simple th{padding:7px 6px;white-space:normal;vertical-align:middle}
-#simple th:nth-child(1){width:44%}#simple th:nth-child(2){width:29%}#simple th:nth-child(3){width:27%}
-#simple td{font-size:12px;color:var(--ink2);overflow-wrap:anywhere}#simple td.n{font-size:15px;font-weight:500;color:var(--ink)}
+#simple th:nth-child(1){width:36px}#simple th:nth-child(3){width:90px}#simple td:nth-child(3){letter-spacing:-.02em;padding-right:0}#simple th:nth-child(4){width:84px}#simple td.no{font-size:11px;color:var(--mute);font-variant-numeric:tabular-nums}
+#simple td{font-size:12px;color:var(--ink2);overflow-wrap:anywhere}#simple td.n{font-size:14px;font-weight:500;color:var(--ink)}
 #dlg.pop{padding:0;border:0;background:transparent;overflow:auto}#dlg.pop .card{content-visibility:visible;cursor:default}
 #dlg.pop .x{position:static;display:block;margin-left:auto;color:#fff;padding:0 4px}
 #dlg.pop .more{padding:0 18px 16px;font-size:12px;color:var(--ink2)}
@@ -70,7 +70,7 @@ dl{display:grid;grid-template-columns:120px 1fr;margin:14px 0}dt,dd{border-botto
 <h2>分類ごとの人数</h2><div class="chips" id="cats_chips"></div>
 <h2>宿ごとの人数</h2><div class="chips" id="chips"></div>
 <div class="bar"><h2 id="count"></h2><div class="seg"><button data-v="simple">一覧</button><button data-v="card">カード</button><button data-v="list">全項目</button></div></div>
-<div id="simple"><p class="hint">名前を押すとカードが開きます</p><table><thead><tr><th>名前</th><th>職業</th><th>生年月日</th></tr></thead><tbody id="sb"></tbody></table></div>
+<div id="simple"><p class="hint">名前を押すとカードが開きます</p><table><thead><tr><th>No.</th><th>名前</th><th>職業</th><th>生年月日</th></tr></thead><tbody id="sb"></tbody></table></div>
 <div id="cards"><p class="hint">カードの中を横にスライドすると、情報が切り替わります</p><div class="deck" id="deck"></div></div>
 <div id="list"><p class="hint">表は横にずらすと全部の項目が見られます</p><div class="wrap" id="wrap"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div><p class="tip">行を押すと詳細が開きます</p></div></div>
 <dialog id="dlg"></dialog>
@@ -143,7 +143,7 @@ function draw(){const q=$('#q').value.trim().toLowerCase();
  const inCat=pre.filter(r=>!fc||r.cat===fc);const cnt={};inCat.forEach(r=>r.shuku&&(cnt[r.shuku]=(cnt[r.shuku]||0)+1));const sk=$('#f_shuku').value;
  $('#chips').innerHTML=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<button data-s="${E(k)}" aria-pressed="${k===sk}">${E(k)}<b>${v}</b></button>`).join('');
  const l=sortList(inCat.filter(r=>!sk||r.shuku===sk));$('#count').textContent='一覧　'+l.length+'人';
- deckList=l;view();drawDeck();$('#sb').innerHTML=l.map(r=>`<tr data-pop="${rows.indexOf(r)}" tabindex="0"><td class="n">${E(r.name)}</td><td>${E(r.cat)}</td><td>${E(r.dob)}</td></tr>`).join('');$('#tb').innerHTML=l.map(r=>`<tr data-i="${rows.indexOf(r)}">${COLS.map(k=>`<td class="${k==='name'?'nm':k==='shuku'?'sk':k==='memo'?'memo':''}">${E(r[k].startsWith('#')?'':r[k])}${k==='name'&&r.diff.length?'<span class="flag">要確認</span>':''}</td>`).join('')}</tr>`).join('');$('#wrap').scrollTop=0}
+ deckList=l;view();drawDeck();$('#sb').innerHTML=l.map(r=>`<tr data-pop="${rows.indexOf(r)}" tabindex="0"><td class="no">${E(r.no)}</td><td class="n">${E(r.name)}</td><td>${E(r.cat)}</td><td>${E(r.dob)}</td></tr>`).join('');$('#tb').innerHTML=l.map(r=>`<tr data-i="${rows.indexOf(r)}">${COLS.map(k=>`<td class="${k==='name'?'nm':k==='shuku'?'sk':k==='memo'?'memo':''}">${E(r[k].startsWith('#')?'':r[k])}${k==='name'&&r.diff.length?'<span class="flag">要確認</span>':''}</td>`).join('')}</tr>`).join('');$('#wrap').scrollTop=0}
 let mode=store.get('jiyucho_view2')||'simple',deckList=[];
 function view(){$('#simple').hidden=mode!=='simple';$('#cards').hidden=mode!=='card';$('#list').hidden=mode!=='list';document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===mode))}
 const val=v=>!v||v.startsWith('#')?'—':E(v);
