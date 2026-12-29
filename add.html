@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>新規追加</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>人を読む</title>
 <style>
 :root{--ink:#2f2f2f;--ink2:#5b5f66;--line:#dde3ea;--gold:#cfad5f;--gold-d:#8a6a1c;--cream:#faf8f3;--grad:linear-gradient(120deg,#d9c6a7,#cfad5f 48%,#b8944a)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -8,7 +8,14 @@ header{background:var(--cream);padding:40px 0 30px}.in{width:min(420px,90%);marg
 .eb{font-size:11px;letter-spacing:.36em;color:var(--gold-d)}h1{font-size:clamp(26px,6vw,38px);font-weight:500;letter-spacing:.08em}
 .rule{width:80px;height:2px;background:var(--grad);margin-top:12px}
 .back{display:inline-block;font-size:12px;color:var(--gold-d);text-decoration:none;margin-bottom:14px}
-form{margin-top:28px;margin-bottom:70px;display:grid;gap:18px}
+form{margin-top:28px;display:grid;gap:18px}main{padding-bottom:70px}
+#res{display:grid;gap:14px;margin-top:8px}#res[hidden],#res [hidden]{display:none}
+.card{border:1px solid var(--line);border-top:2px solid var(--gold);padding:16px 16px 18px}
+.card h2{font-size:21px;font-weight:500;line-height:1.5}.card .dob2{font-size:12px;color:var(--ink2);letter-spacing:.08em}
+.card h3{display:inline-block;font-size:13px;letter-spacing:.16em;background:linear-gradient(transparent 55%,#eadcb4 55%);padding:0 4px;margin:16px 0 8px}
+.cells{display:grid;grid-template-columns:1fr 1fr;gap:6px}.cells.three{grid-template-columns:1fr 1fr 1fr}
+.cell{background:var(--cream);padding:6px 4px;text-align:center}.cell.wide{grid-column:1/-1}.cell small{display:block;font-size:10px;color:var(--ink2)}.cell b{font-size:16px;font-weight:500}.cell a{color:inherit;text-decoration-color:var(--gold)}
+#close{background:#fff;border:1px solid var(--line)}
 label,legend{display:block;font-size:12px;letter-spacing:.12em;color:var(--ink2)}
 fieldset{border:0}
 .seg{display:grid;grid-template-columns:1fr 1fr;margin-top:4px}.seg label{position:relative;border:1px solid var(--line);text-align:center;padding:10px;font-size:15px;color:var(--ink);cursor:pointer}
@@ -21,18 +28,23 @@ button{background:var(--grad);border:0;padding:12px;letter-spacing:.12em;cursor:
 #msg{font-size:13px;color:#a3453a;min-height:1.8em}
 .note{font-size:11px;color:var(--ink2)}#msg a{color:var(--gold-d)}
 #sync summary{font-size:12px;color:var(--ink2);cursor:pointer}button:disabled{opacity:.5}
-</style><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-512.png"><meta name="apple-mobile-web-app-title" content="自由帳"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><style>/*top-fix*/.topbar{display:none}@media (display-mode: standalone),(max-width:760px){.topbar{display:flex;align-items:center;justify-content:center;position:sticky;top:0;z-index:30;width:100%;height:calc(44px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);background:#faf8f3;border-bottom:1px solid #d9c6a7;font-family:"Hiragino Mincho ProN",serif;font-size:14px;letter-spacing:.1em;color:#2f2f2f}.topbar a{position:absolute;left:4px;bottom:0;height:43px;display:flex;align-items:center;padding:0 12px;font-size:20px;color:#8a6a1c;text-decoration:none}#simple th{top:calc(44px + env(safe-area-inset-top))!important}body>nav{display:none}}</style></head><body><div class="topbar"><a href="index.html" aria-label="戻る">←</a><span>新規追加</span></div>
-<header><div class="in"><a class="back" href="index.html">← トップ</a><p class="eb">New Card</p><h1>新規追加</h1><div class="rule"></div></div></header>
+</style><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-512.png"><meta name="apple-mobile-web-app-title" content="自由帳"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><style>/*top-fix*/.topbar{display:none}@media (display-mode: standalone),(max-width:760px){.topbar{display:flex;align-items:center;justify-content:center;position:sticky;top:0;z-index:30;width:100%;height:calc(44px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);background:#faf8f3;border-bottom:1px solid #d9c6a7;font-family:"Hiragino Mincho ProN",serif;font-size:14px;letter-spacing:.1em;color:#2f2f2f}.topbar a{position:absolute;left:4px;bottom:0;height:43px;display:flex;align-items:center;padding:0 12px;font-size:20px;color:#8a6a1c;text-decoration:none}#simple th{top:calc(44px + env(safe-area-inset-top))!important}body>nav{display:none}}</style></head><body><div class="topbar"><a href="index.html" aria-label="戻る">←</a><span>人を読む</span></div>
+<header><div class="in"><a class="back" href="index.html">← トップ</a><p class="eb">Reading</p><h1>人を読む</h1><div class="rule"></div></div></header>
 <main class="in"><form id="f" novalidate>
 <fieldset><legend>区分</legend><div class="seg"><label><input type="radio" name="kind" value="0">著名人</label><label><input type="radio" name="kind" value="1">一般人</label></div></fieldset>
 <label>名前<input id="name" autocomplete="off"></label>
 <fieldset><legend>生年月日</legend><div class="dob"><select id="y" aria-label="年"><option value="">年</option></select><select id="m" aria-label="月"><option value="">月</option></select><select id="d" aria-label="日"><option value="">日</option></select></div></fieldset>
 <label>分類<select id="cat"><option value="">選択してください</option><option>AKB 48</option><option>その他</option><option>アーティスト</option><option>スポーツ選手</option><option>タレント</option><option>作家</option><option>俳優</option><option>哲学者</option><option>学問</option><option>実業家</option><option>政治家</option><option>起業家</option></select></label>
-<div id="sync" hidden><label>合言葉（必須）<input type="password" id="key" autocomplete="off"></label><p class="note">この端末で一度入力すると、次からは入力済みになります。</p></div>
 <button type="submit">カードを作成</button>
+<p id="err" class="note" role="alert" style="color:#a3453a"></p>
+</form>
+<section id="res" hidden aria-live="polite"><div class="card" id="card"></div>
+<div id="sync" hidden><label>合言葉（追加するときに必要）<input type="password" id="key" autocomplete="off"></label><p class="note">この端末で一度入力すると、次からは入力済みになります。</p></div>
+<button type="button" id="add">このカードを追加する</button>
+<button type="button" id="close">追加せずに閉じる</button>
 <p id="msg" role="alert"></p>
 <p class="note" id="where">追加したカードは、この端末のこのブラウザに保存されます。</p>
-</form>
+</section>
 <a id="go0" href="app.html" hidden></a><a id="go1" href="ippan.html" hidden></a></main>
 <script>
 // 生年月日から各項目を計算する(1868〜2035年)
@@ -88,8 +100,14 @@ const saveKey=()=>{try{localStorage.setItem('jiyucho_sheet_key',$('#key').value.
 if(SHEET_URL){$('#sync').hidden=false;$('#key').value=load('jiyucho_sheet_key');
  $('#key').addEventListener('change',saveKey);
  $('#where').textContent='追加したカードは、この端末に保存し、シートにも書き込みます。'}
-$('#f').addEventListener('submit',async e=>{e.preventDefault();
- const say=t=>$('#msg').textContent=t,kind=document.querySelector('input[name=kind]:checked'),name=$('#name').value.trim();
+const E=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cell=(l,v,w)=>'<div class="cell'+(w?' wide':'')+'"><small>'+l+'</small><b>'+(v===''||v==null?'—':E(v))+'</b></div>';
+let pending=null;
+const hide=()=>{pending=null;$('#res').hidden=true;$('#msg').textContent='';$('#err').textContent=''};
+$('#f').addEventListener('input',hide);
+// 1段目：読むだけ(保存も送信もしない)
+$('#f').addEventListener('submit',e=>{e.preventDefault();hide();
+ const say=t=>$('#err').textContent=t,kind=document.querySelector('input[name=kind]:checked'),name=$('#name').value.trim();
  const y=+$('#y').value,mo=+$('#m').value,d=+$('#d').value;
  if(!kind)return say('著名人か一般人を選んでください。');
  if(!name)return say('名前を入力してください。');
@@ -97,22 +115,35 @@ $('#f').addEventListener('submit',async e=>{e.preventDefault();
  const t=new Date(Date.UTC(y,mo-1,d));
  if(t.getUTCMonth()!==mo-1||t.getUTCDate()!==d)return say('その日付は存在しません。');
  const c=calc(y,mo,d);if(!c)return say('自動計算できるのは1868〜2035年生まれです。');
- const key=kind.value==='1'?'jiyucho_ippan_add':'jiyucho_add';
+ const rec={name,cat:$('#cat').value,dob:y+'/'+String(mo).padStart(2,'0')+'/'+String(d).padStart(2,'0'),past:c.past,now:c.now,future:c.future,s1:c.s1,s2:c.s2,s3:c.s3,hon:c.hon,getsu:c.getsu,shuku:c.shuku,gyo:c.gyo,tai:c.tai,in:c.inner,out:c.outer};
+ pending={kind:kind.value,c,rec};
+ $('#card').innerHTML='<h2>'+E(name)+'</h2><p class="dob2">'+E(rec.dob)+(rec.cat?'　'+E(rec.cat):'')+'</p>'
+  +'<h3>数秘</h3><div class="cells three">'+cell('過去',c.past)+cell('現在',c.now)+cell('未来',c.future)+cell('序盤',c.s1)+cell('中盤',c.s2)+cell('終盤',c.s3)+'</div>'
+  +'<h3>九星気</h3><div class="cells">'+cell('本命星',c.hon)+cell('月命星',c.getsu)+'</div>'
+  +'<h3>宿曜</h3><div class="cells"><div class="cell wide"><small>本命宿（押すと説明ページ）</small><b><a target="_blank" rel="noopener" href="https://kosei-do.co.jp/sukuyo/gaiyou.php?yado_no='+c.yado+'">'+E(c.shuku)+'</a></b></div>'+cell('業（助けてくれる）',c.gyo)+cell('胎（助ける）',c.tai)+'</div>'
+  +'<h3>個性学</h3><div class="cells">'+cell('内面',c.inner)+cell('外面',c.outer)+'</div>'
+  +(c.notes.length?'<p class="note">'+E(c.notes.join(' '))+'</p>':'');
+ $('#add').disabled=false;$('#res').hidden=false;$('#res').scrollIntoView({behavior:'smooth'});
+});
+$('#close').addEventListener('click',()=>{$('#f').reset();hide();scrollTo({top:0,behavior:'smooth'})});
+// 2段目：追加する(端末に保存し、シートにも書き込む)
+$('#add').addEventListener('click',async()=>{if(!pending)return;
+ const say=t=>$('#msg').textContent=t,{kind,c,rec}=pending,name=rec.name;
+ const key=kind==='1'?'jiyucho_ippan_add':'jiyucho_add';
  let list=[];try{list=JSON.parse(localStorage.getItem(key))||[]}catch(x){}
  if(SHEET_URL){if(!$('#key').value.trim()){$('#key').focus();return say('合言葉を入力してください。')}saveKey()}
  const old=list.findIndex(r=>r.name===name),send=SHEET_URL&&$('#key').value.trim();
  // 前回シートに送れなかった人は、もう一度作成すれば送り直せる
  if(old>=0&&(!send||list[old].synced))return say('同じ名前がすでに追加されています。');
- const rec={name,cat:$('#cat').value,dob:y+'/'+String(mo).padStart(2,'0')+'/'+String(d).padStart(2,'0'),past:c.past,now:c.now,future:c.future,s1:c.s1,s2:c.s2,s3:c.s3,hon:c.hon,getsu:c.getsu,shuku:c.shuku,gyo:c.gyo,tai:c.tai,in:c.inner,out:c.outer};
  if(old>=0)list[old]=rec;else list.push(rec);
  const keep=()=>localStorage.setItem(key,JSON.stringify(list));
  try{keep()}catch(x){return say('この端末に保存できませんでした。')}
- const href=$('#go'+kind.value).getAttribute('href')+'#new='+encodeURIComponent(name);
- if(send){const b=$('#f button');b.disabled=true;say('シートに送っています…');let res;
-  try{res=await fetch(SHEET_URL,{method:'POST',body:JSON.stringify({key:send,kind:kind.value==='1'?'一般人':'著名人',name,dob:rec.dob,cat:rec.cat,hon:c.hon,getsu:c.getsu,shuku:c.shuku,yado:c.yado,gyo:c.gyo,tai:c.tai,inner:c.inner,outer:c.outer})}).then(r=>r.json())}
+ const href=$('#go'+kind).getAttribute('href')+'#new='+encodeURIComponent(name);
+ if(send){const b=$('#add');b.disabled=true;say('シートに送っています…');let res;
+  try{res=await fetch(SHEET_URL,{method:'POST',body:JSON.stringify({key:send,kind:kind==='1'?'一般人':'著名人',name,dob:rec.dob,cat:rec.cat,hon:c.hon,getsu:c.getsu,shuku:c.shuku,yado:c.yado,gyo:c.gyo,tai:c.tai,inner:c.inner,outer:c.outer})}).then(r=>r.json())}
   catch(x){res={ok:false,message:'通信できませんでした。'}}
   b.disabled=false;
-  if(!res.ok){say('この端末には追加しましたが、シートには書き込めませんでした（'+res.message+'）もう一度「カードを作成」で送り直せます。');const a=document.createElement('a');a.href=href;a.textContent=' カードを見る';$('#msg').append(a);return}
+  if(!res.ok){say('この端末には追加しましたが、シートには書き込めませんでした（'+res.message+'）もう一度「このカードを追加する」で送り直せます。');const a=document.createElement('a');a.href=href;a.textContent=' カードを見る';$('#msg').append(a);return}
   rec.synced=true;try{keep()}catch(x){}
  }
  $('#f').reset();say('');
