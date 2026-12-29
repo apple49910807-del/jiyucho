@@ -28,6 +28,7 @@ button{background:var(--grad);border:0;padding:12px;letter-spacing:.12em;cursor:
 #msg{font-size:13px;color:#a3453a;min-height:1.8em}
 .note{font-size:11px;color:var(--ink2)}#msg a{color:var(--gold-d)}
 #sync summary{font-size:12px;color:var(--ink2);cursor:pointer}button:disabled{opacity:.5}
+svg.ext{display:inline-block;width:12px;height:12px;margin-left:5px;vertical-align:1px;fill:none;stroke:#8b8f96;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-512.png"><meta name="apple-mobile-web-app-title" content="自由帳"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><style>/*top-fix*/.topbar{display:none}@media (display-mode: standalone),(max-width:760px){.topbar{display:flex;align-items:center;justify-content:center;position:sticky;top:0;z-index:30;width:100%;height:calc(44px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);background:#faf8f3;border-bottom:1px solid #d9c6a7;font-family:"Hiragino Mincho ProN",serif;font-size:14px;letter-spacing:.1em;color:#2f2f2f}.topbar a{position:absolute;left:4px;bottom:0;height:43px;display:flex;align-items:center;padding:0 12px;font-size:20px;color:#8a6a1c;text-decoration:none}#simple th{top:calc(44px + env(safe-area-inset-top))!important}body>nav{display:none}}</style></head><body><div class="topbar"><a href="index.html" aria-label="戻る">←</a><span>人を読む</span></div>
 <header><div class="in"><a class="back" href="index.html">← トップ</a><p class="eb">Reading</p><h1>人を読む</h1><div class="rule"></div></div></header>
 <main class="in"><form id="f" novalidate>
@@ -120,7 +121,7 @@ $('#f').addEventListener('submit',e=>{e.preventDefault();hide();
  $('#card').innerHTML='<h2>'+E(name)+'</h2><p class="dob2">'+E(rec.dob)+(rec.cat?'　'+E(rec.cat):'')+'</p>'
   +'<h3>数秘</h3><div class="cells three">'+cell('過去',c.past)+cell('現在',c.now)+cell('未来',c.future)+cell('序盤',c.s1)+cell('中盤',c.s2)+cell('終盤',c.s3)+'</div>'
   +'<h3>九星気</h3><div class="cells">'+cell('本命星',c.hon)+cell('月命星',c.getsu)+'</div>'
-  +'<h3>宿曜</h3><div class="cells"><div class="cell wide"><small>本命宿（押すと説明ページ）</small><b><a target="_blank" rel="noopener" href="https://kosei-do.co.jp/sukuyo/gaiyou.php?yado_no='+c.yado+'">'+E(c.shuku)+'</a></b></div>'+cell('業（助けてくれる）',c.gyo)+cell('胎（助ける）',c.tai)+'</div>'
+  +'<h3>宿曜</h3><div class="cells"><div class="cell wide"><small>本命宿（押すと説明ページ）</small><b><a target="_blank" rel="noopener" href="https://kosei-do.co.jp/sukuyo/gaiyou.php?yado_no='+c.yado+'">'+E(c.shuku)+'<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></b></div>'+cell('業（助けてくれる）',c.gyo)+cell('胎（助ける）',c.tai)+'</div>'
   +'<h3>個性学</h3><div class="cells">'+cell('内面',c.inner)+cell('外面',c.outer)+'</div>'
   +(c.notes.length?'<p class="note">'+E(c.notes.join(' '))+'</p>':'');
  $('#add').disabled=false;$('#res').hidden=false;$('#res').scrollIntoView({behavior:'smooth'});

@@ -61,6 +61,8 @@ dl{display:grid;grid-template-columns:120px 1fr;margin:14px 0}dt,dd{border-botto
 #dlg.pop{padding:0;border:0;background:transparent;overflow:auto}#dlg.pop .card{content-visibility:visible;cursor:default}
 #dlg.pop .x{position:static;display:block;margin-left:auto;color:#fff;padding:0 4px}
 #dlg.pop .more{padding:0 18px 16px;font-size:12px;color:var(--ink2)}
+.cell a.yado{color:inherit;text-decoration:underline;text-decoration-color:#8a6fae;text-underline-offset:4px}
+svg.ext{display:inline-block;width:12px;height:12px;margin-left:5px;vertical-align:1px;fill:none;stroke:#8b8f96;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-512.png"><meta name="apple-mobile-web-app-title" content="自由帳"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><style>/*top-fix*/.topbar{display:none}@media (display-mode: standalone),(max-width:760px){.topbar{display:flex;align-items:center;justify-content:center;position:sticky;top:0;z-index:30;width:100%;height:calc(44px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);background:#faf8f3;border-bottom:1px solid #d9c6a7;font-family:"Hiragino Mincho ProN",serif;font-size:14px;letter-spacing:.1em;color:#2f2f2f}.topbar a{position:absolute;left:4px;bottom:0;height:43px;display:flex;align-items:center;padding:0 12px;font-size:20px;color:#8a6a1c;text-decoration:none}#simple th{top:calc(44px + env(safe-area-inset-top))!important}body>nav{display:none}}</style></head><body><div class="topbar"><a href="index.html" aria-label="戻る">←</a><span>著名人</span></div>
 <header><div class="in"><a href="index.html" style="display:inline-block;font-size:12px;text-decoration:none;margin-bottom:14px">← トップ</a><p class="eb">Quest Notebook</p><h1>探求の自由帳｜著名人</h1><div class="rule"></div>
 <p id="src"></p>
@@ -160,9 +162,11 @@ let mode=store.get('jiyucho_view2')||'simple',deckList=[];
 function view(){$('#simple').hidden=mode!=='simple';$('#cards').hidden=mode!=='card';$('#list').hidden=mode!=='list';document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===mode))}
 const val=v=>!v||v.startsWith('#')?'—':E(v);
 const cell=(l,v,w)=>`<div class="cell${w?' wide':''}"><small>${l}</small><b>${val(v)}</b></div>`;
+// 本命宿は説明ページ(光晴堂)へのリンクにする
+const shukuCell=v=>{const n=String(v||'').endsWith('宿')?SEQ.indexOf(v.slice(0,-1))+1:0;return n?`<div class="cell wide"><small>本命宿（押すと説明ページ）</small><b><a class="yado" target="_blank" rel="noopener" href="https://kosei-do.co.jp/sukuyo/gaiyou.php?yado_no=${n}">${E(v)}<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></b></div>`:cell('本命宿',v,1)};
 const PANES=[['数秘',r=>`<div class="cells three">${cell('過去',r.past)}${cell('現在',r.now)}${cell('未来',r.future)}${cell('序盤',r.s1)}${cell('中盤',r.s2)}${cell('終盤',r.s3)}</div>`],
  ['九星気',r=>`<div class="cells">${cell('本命星',r.hon)}${cell('月命星',r.getsu)}</div>`],
- ['宿曜',r=>`<div class="cells">${cell('本命宿',r.shuku,1)}${cell('業（助けてくれる）',r.gyo)}${cell('胎（助ける）',r.tai)}</div>`],
+ ['宿曜',r=>`<div class="cells">${shukuCell(r.shuku)}${cell('業（助けてくれる）',r.gyo)}${cell('胎（助ける）',r.tai)}</div>`],
  ['個性学',r=>`<div class="cells">${cell('内面',r.in)}${cell('外面',r.out)}</div>`],
  ['MBTI',r=>`<div class="cells">${cell('MBTI',r.mbti,1)}</div>`]];
 function card(r){return `<article class="card" data-i="${rows.indexOf(r)}"><div class="head"><div class="top"><span>NO.${E(r.no)}</span><span>${E(r.cat)}</span></div><h3>${E(r.name)}${r.diff.length?'<span class="flag">要確認</span>':''}</h3><p class="dob">${E(r.dob)}</p></div>
@@ -199,7 +203,7 @@ function fromCsv(t){const R=parseCsv(t.replace(/^\uFEFF/,'')),H=x=>N(x).replace(
  const want={no:'NO.',name:'氏名',dob:'生年月日',past:'過去世',now:'現世',future:'未来',s1:'序盤',s2:'中盤',s3:'終盤',hon:'九星気(本命)',getsu:'九星気(月命)',shuku:'宿曜占星',gyo:'業の関係',tai:'胎の関係',in:'個性学【内】',out:'個性学【外】',mbti:'MBTI',memo:'メモ'};
  const idx={};for(const k in want){idx[k]=R[hi].findIndex(c=>H(c).replace('學','学')===H(want[k]))}idx.cat=idx.name+1;
  return R.slice(hi+1).filter(r=>N(r[idx.name])).map(r=>{const o={};KEYS.forEach(k=>o[k]=idx[k]>=0?r[idx[k]]??'':'');return o})}
-document.addEventListener('click',e=>{if(e.target===dlg){dlg.close();return}const t=e.target.closest('button,tr,.card');if(!t)return;
+document.addEventListener('click',e=>{if(e.target===dlg){dlg.close();return}if(e.target.closest('a'))return;const t=e.target.closest('button,tr,.card');if(!t)return;
  if(t.dataset.p!==undefined){const st=t.closest('.card').querySelector('.strip');st.scrollTo({left:st.clientWidth*+t.dataset.p,behavior:'smooth'});return}
  if(t.dataset.v){mode=t.dataset.v;store.set('jiyucho_view2',mode);view();return}
  if(t.dataset.pop!==undefined){pop(rows[+t.dataset.pop]);return}
