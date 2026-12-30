@@ -63,18 +63,38 @@ dl{display:grid;grid-template-columns:120px 1fr;margin:14px 0}dt,dd{border-botto
 #dlg.pop .more{padding:0 18px 16px;font-size:12px;color:var(--ink2)}
 .cell a.yado{color:inherit;text-decoration:underline;text-decoration-color:#8a6fae;text-underline-offset:4px}
 svg.ext{display:inline-block;width:12px;height:12px;margin-left:5px;vertical-align:1px;fill:none;stroke:#8b8f96;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* PC(幅1000px以上)。スマホの表示は変えない */
+@media(min-width:1000px){
+ .in{width:96%;max-width:1900px}
+ header{padding:12px 0}header .in{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:center}
+ header .in>*{grid-column:1}header .eb,header .rule{display:none}header .in>a{margin-bottom:0!important}h1{font-size:24px}
+ header .in>.tools{grid-column:2;grid-row:1/4;margin:0}
+ .cols{display:grid;grid-template-columns:270px minmax(0,1fr);gap:28px;align-items:start}
+ .side{position:sticky;top:0;max-height:100vh;overflow:auto;padding:14px 4px 30px 0}
+ .side .filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}.side .filters input{grid-column:1/-1}.side .filters select{min-width:0;width:100%}
+ .side h2{margin:14px 0 6px;font-size:13px}.side .chips{gap:4px}.side .chips button{font-size:12px;padding:1px 7px}
+ .main .bar{margin:12px 0 6px}
+ #simple{max-width:none}#simple thead{display:none}#simple table,#simple tbody{display:block;width:100%}#simple table{margin-bottom:30px}
+ #simple tbody{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));column-gap:22px}
+ #simple tr{display:grid;grid-template-columns:34px minmax(0,1fr) 92px 84px;align-items:center}
+ #simple td{border-bottom:1px solid var(--line);height:100%;display:flex;align-items:center;padding:3px 4px}
+ #simple th:nth-child(n),#simple td:nth-child(n){width:auto}
+ .deck{max-width:none;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-bottom:30px}
+ .wrap{max-height:calc(100vh - 110px)}.tip{margin-bottom:20px}
+}
 </style><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-512.png"><meta name="apple-mobile-web-app-title" content="自由帳"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><style>/*top-fix*/.topbar{display:none}@media (display-mode: standalone),(max-width:760px){.topbar{display:flex;align-items:center;justify-content:center;position:sticky;top:0;z-index:30;width:100%;height:calc(44px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);background:#faf8f3;border-bottom:1px solid #d9c6a7;font-family:"Hiragino Mincho ProN",serif;font-size:14px;letter-spacing:.1em;color:#2f2f2f}.topbar a{position:absolute;left:4px;bottom:0;height:43px;display:flex;align-items:center;padding:0 12px;font-size:20px;color:#8a6a1c;text-decoration:none}#simple th{top:calc(44px + env(safe-area-inset-top))!important}body>nav{display:none}}</style></head><body><div class="topbar"><a href="index.html" aria-label="戻る">←</a><span>著名人</span></div>
 <header><div class="in"><a href="index.html" style="display:inline-block;font-size:12px;text-decoration:none;margin-bottom:14px">← トップ</a><p class="eb">Quest Notebook</p><h1>探求の自由帳｜著名人</h1><div class="rule"></div>
 <p id="src"></p>
 <div class="tools"><a class="btn fill" href="add.html#k0" style="color:var(--ink);text-decoration:none">人物を追加して自動計算</a><label class="btn">シートのCSVを読み込む<input type="file" id="csv" accept=".csv,text/csv" hidden></label><button class="btn" id="reset" hidden>元の内容に戻す</button></div></div></header>
-<div class="in">
+<div class="in cols"><aside class="side">
 <div class="filters"><input id="q" type="search" placeholder="名前・メモで探す"><select id="sort" aria-label="並び順"><option value="">並び順：NO順</option><option value="cat">並び順：分類</option><option value="name">並び順：氏名</option><option value="old">並び順：生年月日（古い順）</option><option value="new">並び順：生年月日（新しい順）</option><option value="past">並び順：過去</option><option value="now">並び順：現在</option><option value="future">並び順：未来</option><option value="s1">並び順：序盤</option><option value="s2">並び順：中盤</option><option value="s3">並び順：終盤</option><option value="hon">並び順：本命星</option><option value="getsu">並び順：月命星</option><option value="shuku">並び順：宿曜</option><option value="gyo">並び順：業</option><option value="tai">並び順：胎</option><option value="in">並び順：内面</option><option value="out">並び順：外面</option><option value="mbti">並び順：MBTI</option></select><select id="f_cat"></select><select id="f_shuku"></select><select id="f_hon"></select><select id="f_in"></select><select id="f_out"></select><select id="f_flag"><option value="">すべて</option><option value="1">要確認のみ</option></select></div>
 <h2>分類ごとの人数</h2><div class="chips" id="cats_chips"></div>
 <h2>宿ごとの人数</h2><div class="chips" id="chips"></div>
+</aside><div class="main">
 <div class="bar"><h2 id="count"></h2><div class="seg"><button data-v="simple">一覧</button><button data-v="card">カード</button><button data-v="list">全項目</button></div></div>
 <div id="simple"><p class="hint">名前を押すとカードが開きます</p><table><thead><tr><th>No.</th><th>名前</th><th>職業</th><th>生年月日</th></tr></thead><tbody id="sb"></tbody></table></div>
 <div id="cards"><p class="hint">カードの中を横にスライドすると、情報が切り替わります</p><div class="deck" id="deck"></div></div>
-<div id="list"><p class="hint">表は横にずらすと全部の項目が見られます</p><div class="wrap" id="wrap"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div><p class="tip">行を押すと詳細が開きます</p></div></div>
+<div id="list"><p class="hint">表は横にずらすと全部の項目が見られます</p><div class="wrap" id="wrap"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div><p class="tip">行を押すと詳細が開きます</p></div></div></div>
 <dialog id="dlg"></dialog>
 <script>
 // 生年月日から各項目を計算する(1868〜2035年)
