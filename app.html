@@ -212,7 +212,11 @@ function prep(r){const o={};KEYS.forEach(k=>o[k]=N(r[k]));const d=parseDob(o.dob
   for(const k in M){const v=o[k],w=String(M[k]);if(!v){o[k]=w;(o.filled||(o.filled=[])).push(k)}
    else if(v!==w&&!(/or/.test(v+w)&&w.split(' or ').some(x=>v.split(' or ').includes(x))))o.diff.push([k,v,w])}}
  else if(!d)o.diff.push(['dob',o.dob||'(空欄)','年月日がそろうと計算できます']);
+ // 検索用: 内面・外面の6分類と12分類(カードの表示と同じ決め方)
+ o.types={};[['in','ani_in'],['out','ani_out']].forEach(([k,a])=>{const p=o[k].split(' or '),l=c?c[a].filter(i=>p.includes(UN[i])):[];o.types[k]={6:l.map(i=>ANI[i][2]),12:l.map(i=>ANI[i][1])}});
  return o}
+// 内面・外面の絞り込み。値は「人」(3分類)か「6:勝負師型」「12:実益型」
+const hitType=(r,k,v)=>{const m=v.match(/^(6|12):(.+)$/);return m?r.types[k][m[1]].includes(m[2]):r[k]===v};
 let imported=store.get('jiyucho_csv'),added=store.get('jiyucho_add')||[],rows=[];
 const KEY_ADD='jiyucho_add';
 function load(){const base=imported||BASE;const names=new Set(base.map(r=>N(r.name)));rows=[...base,...added.filter(a=>!names.has(N(a.name)))].map(prep);
@@ -221,7 +225,14 @@ function load(){const base=imported||BASE;const names=new Set(base.map(r=>N(r.na
 // 新規追加ページから来たときは、そのカードを開く
 function openNew(){if(!location.hash.startsWith('#new='))return;const n=N(decodeURIComponent(location.hash.slice(5)));history.replaceState(null,'',location.pathname+location.search);
  const r=rows.find(x=>x.name===n);if(!r)return;pop(r);if((imported||BASE).some(b=>N(b.name)===n)){added=added.filter(a=>N(a.name)!==n);store.set(KEY_ADD,added);load();$('#src').textContent='「'+n+'」はすでに一覧にあるため、追加せずに今のカードを表示しました。'}}
-function options(){[['cat','分類'],['shuku','宿'],['hon','本命星'],['in','内面'],['out','外面']].forEach(([k,l])=>{const s=$('#f_'+k),v=s.value;const set=[...new Set(rows.map(r=>r[k]).filter(Boolean))].sort();s.innerHTML=`<option value="">${l}：すべて</option>`+set.map(x=>`<option>${E(x)}</option>`).join('');s.value=set.includes(v)?v:''})}
+// 内面・外面の選択肢は 3分類・6分類・12分類 に分けて並べる(該当者がいるものだけ)
+function typeOptions(k,l){const s=$('#f_'+k),v=s.value,op=(x,n)=>`<option value="${E(x)}">${E(n)}</option>`,has=(n,x)=>rows.some(r=>r.types[k][n].includes(x));
+ const g=(n,list)=>list.length?`<optgroup label="${n}">${list.join('')}</optgroup>`:'';
+ s.innerHTML=`<option value="">${l}：すべて</option>`+g('3分類',[...new Set(rows.map(r=>r[k]).filter(Boolean))].sort().map(x=>op(x,x)))
+  +g('6分類',[...new Set(ANI.map(a=>a[2]))].filter(x=>has(6,x)).map(x=>op('6:'+x,x)))
+  +g('12分類',ANI.filter(a=>has(12,a[1])).map(a=>op('12:'+a[1],a[1]+'（'+a[0]+'）')));
+ s.value=v;if(s.selectedIndex<0)s.value=''}
+function options(){typeOptions('in','内面');typeOptions('out','外面');[['cat','分類'],['shuku','宿'],['hon','本命星']].forEach(([k,l])=>{const s=$('#f_'+k),v=s.value;const set=[...new Set(rows.map(r=>r[k]).filter(Boolean))].sort();s.innerHTML=`<option value="">${l}：すべて</option>`+set.map(x=>`<option>${E(x)}</option>`).join('');s.value=set.includes(v)?v:''})}
 function dobKey(r){const m=r.dob.match(/^(\d{4})(?:\D+(\d{1,2})\D+(\d{1,2}))?/);return m?+m[1]*10000+(+m[2]||0)*100+(+m[3]||0):null}
 function rank(r,o){const v=r[o];if(!v||v.startsWith('#'))return null;
  if(o==='shuku'||o==='gyo'||o==='tai'){const n=SEQ.indexOf(v[0]);return n<0?null:n}
@@ -231,7 +242,7 @@ function rank(r,o){const v=r[o];if(!v||v.startsWith('#'))return null;
 function sortList(l){const o=$('#sort').value;if(!o)return l;const byDob=o==='old'||o==='new',d=o==='new'?-1:1,key=r=>byDob?dobKey(r):rank(r,o);
  return l.slice().sort((a,b)=>{const x=key(a),y=key(b);if(x===null)return y===null?0:1;if(y===null)return -1;return (typeof x==='number'&&typeof y==='number'?x-y:String(x).localeCompare(String(y),'ja'))*d})}
 function draw(){const q=$('#q').value.trim().toLowerCase();
- const pre=rows.filter(r=>(!q||(r.name+r.memo).toLowerCase().replace(/\s/g,'').includes(q.replace(/\s/g,'')))&&['hon','in','out'].every(k=>!$('#f_'+k).value||r[k]===$('#f_'+k).value)&&(!$('#f_flag').value||r.diff.length));
+ const pre=rows.filter(r=>(!q||(r.name+r.memo).toLowerCase().replace(/\s/g,'').includes(q.replace(/\s/g,'')))&&(!$('#f_hon').value||r.hon===$('#f_hon').value)&&['in','out'].every(k=>!$('#f_'+k).value||hitType(r,k,$('#f_'+k).value))&&(!$('#f_flag').value||r.diff.length));
  const fc=$('#f_cat').value,cc={},sv=$('#f_shuku').value;pre.filter(r=>!sv||r.shuku===sv).forEach(r=>r.cat&&(cc[r.cat]=(cc[r.cat]||0)+1));
  $('#cats_chips').innerHTML=Object.entries(cc).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<button data-c="${E(k)}" aria-pressed="${k===fc}">${E(k)}<b>${v}</b></button>`).join('');
  const inCat=pre.filter(r=>!fc||r.cat===fc);const cnt={};inCat.forEach(r=>r.shuku&&(cnt[r.shuku]=(cnt[r.shuku]||0)+1));const sk=$('#f_shuku').value;
